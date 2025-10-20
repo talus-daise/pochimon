@@ -1,0 +1,124 @@
+@font-face {
+    font-family: 'Corporate Logo';
+    src: url(Corporate-Logo-Bold-ver3.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Corporate Logo', sans-serif;
+}
+
+body,
+html {
+    background-color: #000000;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen {
+    background-color: #8edbc4;
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    aspect-ratio: 16 / 9;
+    max-width: calc(100vh * 16 / 9);
+    max-height: calc(100vw * 9 / 16);
+    padding: 5vw;
+    font-size: 2vw;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.active {
+    display: flex !important;
+    justify-content: space-around;
+}
+
+h1 {
+    font-size: 4vw;
+    margin-bottom: 2vw;
+}
+
+button {
+    font-size: 2vw;
+    margin: 0.5vw;
+    padding: 1vw 2vw;
+    border: none;
+    border-radius: 1vw;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.back {
+    background: #3fd2a6;
+}
+
+.subject-list,
+.genre-list {
+    display: flex;
+    overflow-x: scroll;
+    gap: 2vw;
+    padding: 1vw;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.genre-list {
+    min-width: 90vw;
+}
+
+.question-options {
+    display: flex;
+    gap: 2vw;
+    justify-content: center;
+}
+
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slider-container input[type="range"] {
+    width: 60vw;
+}
+
+.mode-select {
+    margin-top: 2vw;
+}
+
+.input-area {
+    display: block;
+    border: 1px solid #ffffff;
+    min-width: 60vw;
+    min-height: 6vw;
+    text-align: center;
+}
+
+.result-screen p {
+    margin: 1vw;
+}
+
+.list-container {
+    display: flex;
+    overflow-y: scroll;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-height: 100%;
+    align-content: center;
+    width: 100%;
+}
+
+.list-container div {
+    margin-bottom: 1vw;
+    min-width: 100%;
+}

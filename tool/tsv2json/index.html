@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <!--文字コード・互換モード-->
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge, chrome=1">
+    <title>table to json | 水戸一高附属中総合ウェブサイト</title>
+    <!--ビューポート-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--css-->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.4.2/css/all.css">
+    <link rel="stylesheet" href="../../notice/notice.css">
+    <!--web情報-->
+    <meta name="keywords" content="水戸一, 水戸一附属, 水戸一附属中, 一学年,">
+    <meta name="description" content="水戸一附属中生向けの総合ウェブサイトです。附属中向けの掲示板や質問箱を運営しています。">
+    <meta name="author" content="©️ 2025 talus">
+    <!--更新日時-->
+    <meta name="date" content="2025-02-28">
+    <meta name="creation_date" content="2025-02-19">
+    <!--URL-->
+    <link rel="canonical" href="https://talus-yujiro.github.io/mito1-website/">
+    <!--アイコン-->
+    <link rel="shortcut icon" href="../../img/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="../../img/mitoichi-fuzoku-180x180.png" sizes="180x180">
+    <!--windows-->
+    <meta name="msapplication-config" content="none">
+    <meta name="msapplication-TileImage" content="img/mitoichi-fuzoku.png">
+    <!--safari-->
+    <link rel="mask-icon" href="../../">
+    <!--Android-->
+    <meta name="theme-color" content="#5787ff">
+    <link rel="icon" type="image/png" href="../../img/mitoichi-fuzoku-192x192.png" sizes="192x192">
+    <!--CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.35.4"></script>
+    <script src="script/customAlert.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>table to json</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>入力</h2>
+            <input type="file" id="fileInput" accept=".tsv" />
+            <button id="convertBtn">変換</button>
+        </section>
+        <section>
+            <h2>出力</h2>
+            <button id="copyBtn">コピー</button>
+            <pre id="output"></pre>
+        </section>
+    </main>
+
+    <script type="module" src="../../notice/notice.js"></script>
+    <script src="../../script/customAlert.js"></script>
+    <script src="../../script/verification.js"></script>
+    <script>
+        document.getElementById("convertBtn").addEventListener("click", () => {
+            const file = document.getElementById("fileInput").files[0];
+            if (!file) {
+                alert("TSVファイルを選択してください");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const text = e.target.result;
+                const lines = text.split(/\r?\n/).filter(line => line.trim() !== "").slice(1); // ← 最初の1行をスキップ
+                const genreMap = new Map();
+
+                lines.forEach((line, index) => {
+                    const cols = line.split("\t").map(col => col.trim());
+                    if (cols.length !== 8) {
+                        console.warn(`スキップ: ${index + 2}行目（列数=${cols.length}） → ${line}`); // +2に変更して実際の行番号に対応
+                        return;
+                    }
+
+                    const [genre, id, question, opt1, opt2, opt3, opt4, answer] = cols;
+                    if (!genreMap.has(genre)) {
+                        genreMap.set(genre, []);
+                    }
+
+                    genreMap.get(genre).push({
+                        id,
+                        question,
+                        options: [opt1, opt2, opt3, opt4],
+                        answer
+                    });
+                });
+
+                const result = Array.from(genreMap.entries()).map(([genre, list]) => ({
+                    genre,
+                    list
+                }));
+
+                document.getElementById("output").textContent = JSON.stringify(result, null, 2);
+            };
+
+            reader.readAsText(file, "UTF-8");
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", () => {
+            const latestJson = document.getElementById("output").textContent;
+            if (!latestJson) {
+                alert("変換結果がありません");
+                return;
+            }
+            navigator.clipboard.writeText(latestJson).then(() => {
+                document.getElementById("copyBtn").textContent = 'Copied!';
+                setTimeout(() => {
+                    document.getElementById("copyBtn").textContent = 'コピー';
+                }, 1000); // ← setTimeoutの中身を修正
+            }).catch(err => {
+                alert("コピーに失敗しました: " + err);
+            });
+        });
+    </script>
+    <script data-goatcounter="https://talus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+
+</html>
